@@ -11,7 +11,7 @@
     <meta name="description" content="Full-stack developer specializing in Laravel and Vue.js. Explore my projects including multi-vendor platforms, delivery ecosystems, and scalable web applications." />
     <meta name="keywords" content="full-stack developer, Laravel developer, Vue.js developer, web development, PHP, JavaScript, portfolio" />
     <meta name="author" content="Mushari" />
-    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="theme-color" content="#0F0F0F" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://mushary07.github.io/" />
@@ -52,8 +52,28 @@
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/assets/css/aos.css" />
 
-    <!-- Theme Stylesheet (Vue controls switching) -->
-    <link id="theme-style" rel="stylesheet" />
+    <!-- Theme Stylesheet (Single canonical link with synchronous head pre-hydration) -->
+    <link id="theme-style" rel="stylesheet" href="/assets/css/style.css" />
+
+    <!-- Early Theme Initialization to Prevent Flash of Wrong Theme (FOUC) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme') || 'dark';
+          var isLight = saved === 'light';
+          var themeLink = document.getElementById('theme-style');
+          if (themeLink && isLight) {
+            themeLink.href = '/assets/css/style-light.css';
+            themeLink.setAttribute('href', '/assets/css/style-light.css');
+          }
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isLight ? '#F7F9FC' : '#0F0F0F');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -76,8 +96,8 @@
       "description": "Full-stack developer specializing in Laravel and Vue.js. Building scalable web applications and multi-vendor platforms."
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-DUvGTYxC.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DLGSB_pq.css">
+    <script type="module" crossorigin src="/assets/index-blK4mmz5.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BduIRiEh.css">
   </head>
 
   <body>
