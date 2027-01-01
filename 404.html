@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Redirecting...</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme') || 'dark';
+          document.documentElement.style.backgroundColor =
+            theme === 'light' ? '#F7F9FC' : '#0F0F0F';
+        } catch (e) {}
+
+        var path =
+          window.location.pathname +
+          window.location.search +
+          window.location.hash;
+
+        if (!path || path === '/') {
+          window.location.replace('/');
+          return;
+        }
+
+        try {
+          sessionStorage.setItem('spa-redirect', path);
+          window.location.replace('/');
+        } catch (e) {
+          window.location.replace(
+            '/?spa_redirect=' + encodeURIComponent(path)
+          );
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

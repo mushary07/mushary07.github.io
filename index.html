@@ -55,6 +55,29 @@
     <!-- Theme Stylesheet (Single canonical link with synchronous head pre-hydration) -->
     <link id="theme-style" rel="stylesheet" href="/assets/css/style.css" />
 
+    <!-- Restore SPA Route after GitHub Pages 404 Redirect -->
+    <script>
+      (function () {
+        try {
+          var redirect = sessionStorage.getItem('spa-redirect');
+          if (redirect) {
+            sessionStorage.removeItem('spa-redirect');
+          } else {
+            var params = new URLSearchParams(window.location.search);
+            redirect = params.get('spa_redirect');
+          }
+          if (
+            redirect &&
+            redirect.charAt(0) === '/' &&
+            redirect.charAt(1) !== '/' &&
+            redirect.charAt(1) !== '\\'
+          ) {
+            window.history.replaceState(null, '', redirect);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Early Theme Initialization to Prevent Flash of Wrong Theme (FOUC) -->
     <script>
       (function () {
@@ -96,7 +119,7 @@
       "description": "Full-stack developer specializing in Laravel and Vue.js. Building scalable web applications and multi-vendor platforms."
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-blK4mmz5.js"></script>
+    <script type="module" crossorigin src="/assets/index-Dm-hhpaZ.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BduIRiEh.css">
   </head>
 
